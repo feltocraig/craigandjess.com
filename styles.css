@@ -1,49 +1,166 @@
-body, html {
-    height: 100%;
+:root {
+    --olive: #454936;
+    --rose: #B97872;
+    --taupe: #66564C;
+    --sand: #D8C4A5;
+    --gold: #B39465;
+    --cream: #F7F2E9;
+}
+
+html, body {
     margin: 0;
+    background: var(--cream);
+}
+
+a { color: var(--olive); }
+a:hover { color: var(--rose); }
+
+.page {
+    position: relative;
+    min-height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    background-color: #f0f0f0;
-    body {
-        cursor: url("jesshead.png"), auto;
-      }
-}
-
-.center {
-    display: flex;
     justify-content: center;
-    align-items: center;
-    padding: 10px;
+    padding: 72px 24px 80px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--olive);
+    background-color: var(--cream);
+    background-image:
+        radial-gradient(ellipse 42% 60% at 96% 18%, rgba(185,120,114,0.42), rgba(185,120,114,0) 72%),
+        radial-gradient(ellipse 55% 75% at 82% 32%, rgba(216,196,165,0.95), rgba(216,196,165,0) 70%),
+        radial-gradient(ellipse 45% 50% at 4% 96%, rgba(216,196,165,0.55), rgba(216,196,165,0) 70%),
+        radial-gradient(ellipse 50% 45% at 18% 8%, rgba(255,252,246,0.9), rgba(255,252,246,0) 70%),
+        linear-gradient(112deg, #F7F2E9 0%, #F3EADD 48%, #E9D9C4 100%);
 }
 
-.content {
-    text-align: center;
-    max-width: 100%;
-}
-
-.spin {
-    animation: spin 4s linear infinite;
+.grain {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    max-width: 300px; /* Limit the max width for larger screens */
+    height: 100%;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: 0.16;
 }
 
-.coming-soon {
-    line-height: 80px;
-    font-family: 'Open Sans', sans-serif;
-    font-weight: 700;
-    font-size: 50pt;
-    margin-top: 20px;
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-}
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    width: 100%;
+    max-width: 640px;
 }
 
-/* Responsive Design */
-@media (max-width: 600px) {
-    .coming-soon {
-        font-size: 30pt;
-    }
+.seal {
+    width: clamp(240px, 30vw, 340px);
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.seal text {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: 7px;
+    fill: var(--olive);
+}
+
+.script {
+    font-family: 'Pinyon Script', 'Snell Roundhand', cursive;
+    color: var(--rose);
+    font-weight: 400;
+}
+
+.save-the-date {
+    margin: 40px 0 0;
+    font-size: clamp(60px, 8.5vw, 96px);
+    line-height: 1;
+}
+
+.eyebrow {
+    margin: 28px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--taupe);
+}
+
+.names {
+    margin: 12px 0 0;
+    font-size: clamp(30px, 3.6vw, 40px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.names .script {
+    font-size: 1.05em;
+    padding: 0 4px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 32px 0 0;
+}
+
+.divider .line {
+    display: block;
+    width: 72px;
+    height: 1px;
+    background: var(--sand);
+}
+
+.divider .diamond {
+    display: block;
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+}
+
+.date {
+    margin: 28px 0 0;
+    font-size: clamp(19px, 2vw, 22px);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.venue {
+    margin: 14px 0 0;
+    font-size: clamp(20px, 2vw, 23px);
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--taupe);
+}
+
+.note {
+    margin: 36px 0 0;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--taupe);
+}
+
+.calendar {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 18px 0 0;
+    padding: 0 22px;
+    border: 1px solid var(--olive);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    text-decoration: none;
 }
