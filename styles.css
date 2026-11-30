@@ -20,6 +20,6 @@
 .stdBtn:hover{background-color:#454936;color:#F7F2E9;letter-spacing:.22em}
 .stdBtn:focus-visible{outline:1px solid #454936;outline-offset:4px}
 @media (prefers-reduced-motion: reduce){.stdFrame,.stdSeal,.stdRise,.stdReveal,.stdGarland,.stdPara,.stdInk,.stdInkView{animation:none !important}.stdBtn{transition:none}}
-@font-face{font-family:'CJ Script';src:url(assets/fonts/cj-script.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'CJ Script';src:url(assets/fonts/cj-script.woff2?v=8ebd4775) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 body{margin:0;background:#F7F2E9}
 a{color:#454936}a:hover{color:#B97872}
