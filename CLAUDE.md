@@ -20,11 +20,12 @@ them for design changes; update from the artifact instead:
    `node tools/build.js` again (see below).
 5. Commit and push to `main`.
 
-## Script font (La Luxes Script): keep it out of git
+## Script font: keep it out of git
 
-The font is licensed, so the full file must never be committed. The repo only has a subset
+The heading font is a licensed script font. Don't write its real name anywhere in the repo
+(files or commit messages); call it "the script font" or "CJ Script". The full file must never be committed. The repo only has a subset
 (`assets/fonts/cj-script.woff2`) containing just the letters the headings use, renamed
-"CJ Script". The full font lives at `fonts-src/la-luxes-script.woff` (gitignored, only on
+"CJ Script". The full font lives at `fonts-src/script-full.woff` (gitignored, only on
 this machine). If it's missing, it's also an asset of the artifact above (`font/woff`, id
 `090c2ac88c7dbb27cc1f57611654a24c`).
 

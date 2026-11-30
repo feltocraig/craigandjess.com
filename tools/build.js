@@ -17,7 +17,7 @@ const pick = (re) => { const m = src.match(re); if (!m) throw new Error("missing
 
 // Design asset id -> repo file. Add new uploads here.
 const BLOBS = {
-  "090c2ac88c7dbb27cc1f57611654a24c": "assets/fonts/cj-script.woff2", // La Luxes Script (subset)
+  "090c2ac88c7dbb27cc1f57611654a24c": "assets/fonts/cj-script.woff2", // script font (subset)
   "058f370ca0836d689bec6c58551fcdeb": "assets/photos/walking-in-the-pines.jpg",
   "bf128a103e61814a67e85a59f8ebebf9": "assets/photos/among-the-evergreens.jpg",
   "e38ea7172bbd3f3c319c6988581cca27": "assets/images/garland-left.webp",
@@ -37,19 +37,25 @@ const mapBlobs = (s) => s.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => {
 
 // CSS from the design's <helmet><style>
 let css = pick(/<helmet>[\s\S]*?<style>([\s\S]*?)<\/style>/);
-css = mapBlobs(css).replace("format('woff')", "format('woff2')").replaceAll("La Luxes Script", "CJ Script");
+// The script font's real (licensed) name is read from the design, never written in this repo.
+// It's renamed to "CJ Script" everywhere, matching the subset font file.
+const FONT_BLOB = "090c2ac88c7dbb27cc1f57611654a24c";
+const fontFace = css.split("@font-face").find((rule) => rule.includes(`/_blob/${FONT_BLOB}`));
+const scriptFamily = fontFace && (fontFace.match(/font-family:\s*'([^']+)'/) || [])[1];
+if (!scriptFamily) throw new Error("couldn't find the script font's @font-face in the design");
+css = mapBlobs(css).replace("format('woff')", "format('woff2')").replaceAll(scriptFamily, "CJ Script");
 css = css.trim().split("\n").map((s) => s.trim()).join("\n") + "\n";
 const fontsLink = pick(/(<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>)/);
 
 let body = pick(/<\/helmet>\s*([\s\S]*?)<\/x-dc>/);
-body = body.replaceAll("La Luxes Script", "CJ Script");
+body = body.replaceAll(scriptFamily, "CJ Script");
 // <sc-if> blocks (e.g. showCalendar) are on by default: keep their contents.
 body = body.replace(/<sc-if[^>]*>\s*/g, "").replace(/\s*<\/sc-if>/g, "");
 body = body.replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => { if (!(k in HOLES)) throw new Error("unknown design value " + m); return HOLES[k]; });
 body = mapBlobs(body);
 // Photos sit below the fold: lazy-load them. Garlands are at the top: load right away.
 body = body.replaceAll('<img src="assets/photos/', '<img loading="lazy" decoding="async" src="assets/photos/');
-if (/<sc-|<dc-|La Luxes/.test(body + css)) throw new Error("unconverted design markup left");
+if (/<sc-|<dc-/.test(body + css) || (body + css).includes(scriptFamily)) throw new Error("unconverted design markup left");
 
 fs.writeFileSync(path.join(ROOT, "styles.css"), css);
 
